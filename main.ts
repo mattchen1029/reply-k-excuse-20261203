@@ -7,6 +7,7 @@ import { join } from "node:path";
 
 // The excuse: specific (three paragraphs, read twice), vivid (a panicking
 // thumb), and it lands on the punchline — the whole reply filed under "k".
+// Exactly 130 chars, well under the 280-char cap.
 const LINE =
   "I read all three paragraphs twice, drafted a beautiful reply in my head, then my thumb panicked and filed the whole thing under k.";
 
@@ -30,7 +31,9 @@ function validateLine(line: string): string {
 }
 
 function main(): void {
-  const line = validateLine(LINE);
+  // Trim first: stray leading/trailing whitespace would count against the
+  // 130-char single-line entry and could push it over the cap.
+  const line = validateLine(LINE.trim());
   mkdirSync(OUTPUT_DIR, { recursive: true });
   writeFileSync(join(OUTPUT_DIR, "entry.txt"), line, "utf8");
 }
